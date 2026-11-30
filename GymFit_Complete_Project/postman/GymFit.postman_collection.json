@@ -1,0 +1,28 @@
+{
+  "info": {
+    "name": "GymFit API",
+    "description": "Gym membership and workout tracker API tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "memberId", "value": "" },
+    { "key": "planId", "value": "" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Register member", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Demo Member\",\"email\":\"member@example.com\",\"password\":\"DemoPass123\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/auth/register" } },
+    { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"member@example.com\",\"password\":\"DemoPass123\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/auth/login" } },
+    { "name": "List plans", "request": { "method": "GET", "url": "{{baseUrl}}/plans" } },
+    { "name": "Create plan (admin token)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Monthly\",\"description\":\"One month gym access\",\"durationDays\":30,\"price\":999}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/plans" } },
+    { "name": "Subscribe to plan", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"planId\":\"{{planId}}\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/subscriptions" } },
+    { "name": "My subscriptions", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/subscriptions/mine" } },
+    { "name": "Log workout", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"activity\":\"Strength training\",\"durationMinutes\":45,\"notes\":\"Demo workout\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/workouts/logs" } },
+    { "name": "List my workouts", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/workouts/logs" } },
+    { "name": "Add measurement", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"weightKg\":70,\"waistCm\":82,\"notes\":\"Demo entry\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/workouts/measurements" } },
+    { "name": "My measurements", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/workouts/measurements" } },
+    { "name": "Expiring subscriptions (admin)", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/subscriptions/expiring?days=7" } },
+    { "name": "Revenue by plan (admin)", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/reports/revenue-by-plan" } }
+  ]
+}
